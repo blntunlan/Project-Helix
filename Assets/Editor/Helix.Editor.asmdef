@@ -1,0 +1,21 @@
+{
+  "name": "Helix.Editor",
+  "rootNamespace": "ProjectHelix.Editor",
+  "references": [
+    "Helix.Gameplay",
+    "Helix.Presentation",
+    "Helix.Bootstrap",
+    "Unity.Cinemachine"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

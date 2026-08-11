@@ -1,0 +1,17 @@
+{
+  "name": "Helix.Presentation",
+  "rootNamespace": "ProjectHelix.Presentation",
+  "references": [
+    "Helix.Core",
+    "Helix.Gameplay"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

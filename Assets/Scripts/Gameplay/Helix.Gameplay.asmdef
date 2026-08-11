@@ -1,0 +1,17 @@
+{
+  "name": "Helix.Gameplay",
+  "rootNamespace": "ProjectHelix.Gameplay",
+  "references": [
+    "Helix.Core",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

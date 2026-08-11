@@ -1,0 +1,19 @@
+{
+  "name": "Helix.Bootstrap",
+  "rootNamespace": "ProjectHelix.Bootstrap",
+  "references": [
+    "Helix.Core",
+    "Helix.Gameplay",
+    "Helix.Presentation",
+    "Helix.Infrastructure"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
