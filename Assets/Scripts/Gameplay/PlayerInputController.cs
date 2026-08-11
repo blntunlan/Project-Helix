@@ -26,6 +26,8 @@ namespace ProjectHelix.Gameplay
 
         public bool JumpWasPressedThisFrame => IsGameplayEnabled && jumpAction != null && jumpAction.WasPressedThisFrame();
 
+        public bool JumpIsPressed => IsGameplayEnabled && jumpAction != null && jumpAction.IsPressed();
+
         private void Awake()
         {
             ResolveActions();

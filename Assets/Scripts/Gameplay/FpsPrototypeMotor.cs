@@ -10,6 +10,7 @@ namespace ProjectHelix.Gameplay
         [SerializeField] private float moveSpeed = 5f;
         [SerializeField] private float gravity = -20f;
         [SerializeField] private float jumpHeight = 1.2f;
+        [Min(0f)] [SerializeField] private float jumpBufferTime = 0.12f;
         [SerializeField] private float groundAcceleration = 25f;
         [SerializeField] private float airAcceleration = 7f;
         [SerializeField] private float maxAirSpeed = 7.5f;
@@ -20,6 +21,7 @@ namespace ProjectHelix.Gameplay
         private Vector3 planarVelocity;
         private float verticalVelocity;
         private float previousYaw;
+        private JumpBuffer jumpBuffer;
 
         private void Awake()
         {
@@ -31,11 +33,18 @@ namespace ProjectHelix.Gameplay
             }
 
             previousYaw = transform.eulerAngles.y;
+            jumpBuffer = new JumpBuffer(jumpBufferTime);
         }
 
         private void Update()
         {
             var input = inputController.Move;
+            if (inputController.JumpIsPressed)
+            {
+                jumpBuffer.Queue();
+            }
+
+            var jumpRequested = jumpBuffer.TryConsume(controller.isGrounded);
 
             var currentYaw = transform.eulerAngles.y;
             var yawDelta = Mathf.DeltaAngle(previousYaw, currentYaw);
@@ -46,10 +55,11 @@ namespace ProjectHelix.Gameplay
             if (controller.isGrounded)
             {
                 var desiredPlanarVelocity = desiredDirection * moveSpeed;
-                planarVelocity = Vector3.MoveTowards(
+                planarVelocity = BunnyHopVelocity.ResolveGrounded(
                     planarVelocity,
                     desiredPlanarVelocity,
-                    groundAcceleration * Time.deltaTime);
+                    groundAcceleration * Time.deltaTime,
+                    jumpRequested);
             }
             else if (desiredDirection.sqrMagnitude > 0f)
             {
@@ -69,7 +79,7 @@ namespace ProjectHelix.Gameplay
                     verticalVelocity = -2f;
                 }
 
-                if (inputController.JumpWasPressedThisFrame)
+                if (jumpRequested)
                 {
                     verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
                 }
@@ -77,6 +87,7 @@ namespace ProjectHelix.Gameplay
 
             verticalVelocity += gravity * Time.deltaTime;
             controller.Move((planarVelocity + Vector3.up * verticalVelocity) * Time.deltaTime);
+            jumpBuffer.Tick(Time.deltaTime);
         }
     }
 }
